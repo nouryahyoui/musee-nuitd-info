@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; overflow: hidden;
+  background: #000; color: #00ff66;
+  font-family: Consolas, "Courier New", monospace;
+}
+/* scanlines + vignette */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 4px),
+    radial-gradient(circle, transparent 50%, rgba(0,0,0,.8));
+}
+
+/* Pluie de caractères (CSS pur) */
+.pluie { position: fixed; inset: 0; z-index: 0; opacity: .55; }
+.pluie span {
+  position: absolute; left: var(--x); top: -120%;
+  font-size: 1.2rem; line-height: 1.2; color: #00ff66;
+  text-shadow: 0 0 8px #00ff66;
+  animation: chute var(--d) linear infinite; animation-delay: var(--t);
+}
+@keyframes chute { to { top: 110%; } }
+
+.terminal {
+  position: relative; z-index: 2;
+  max-width: 720px; margin: 8vh auto; padding: 2rem;
+  background: rgba(0,10,0,.82); border: 1px solid #00ff66;
+  box-shadow: 0 0 40px rgba(0,255,102,.35), inset 0 0 30px rgba(0,255,102,.1);
+}
+.alerte {
+  margin: 0 0 1.5rem; color: #ff3355; font-size: clamp(1.4rem, 4vw, 2.2rem);
+  text-shadow: 0 0 12px #ff3355; animation: clignote 1s steps(1) infinite, tremble .3s linear infinite;
+}
+@keyframes clignote { 50% { opacity: .35; } }
+@keyframes tremble { 25% { transform: translate(2px, 0); } 75% { transform: translate(-2px, 0); } }
+
+.ligne { margin: .4rem 0; opacity: 0; animation: apparait .1s forwards; }
+.l1 { animation-delay: .5s; }  .l2 { animation-delay: 1.5s; }
+.l3 { animation-delay: 2.6s; } .l4 { animation-delay: 3.8s; }
+.l5 { animation-delay: 5s; }   .l6 { animation-delay: 6.5s; }
+@keyframes apparait { to { opacity: 1; } }
+.rouge { color: #ff3355; text-shadow: 0 0 8px #ff3355; }
+
+.btn {
+  display: inline-block; margin-top: 1.5rem; padding: .6rem 1.4rem;
+  color: #000; background: #00ff66; text-decoration: none; font-weight: 800;
+  opacity: 0; animation: apparait .1s 7s forwards;
+}
+.btn:hover { box-shadow: 0 0 24px #00ff66; }
+.secret-hack { margin-top: 1.5rem; color: rgba(0,255,102,.25); font-size: .85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .ligne, .btn { opacity: 1; }
+}

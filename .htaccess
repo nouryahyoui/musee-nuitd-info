@@ -1,0 +1,2 @@
+# XAMPP en local (dossier /musee/). Sur un hébergeur où le site est à la racine : ErrorDocument 404 /404.php
+ErrorDocument 404 /musee/404.php

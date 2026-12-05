@@ -1,0 +1,2 @@
+Place ici tes 3 photos : sante.jpg, climat.jpg, espace.jpg
+(le site fonctionne aussi sans elles : les photos sont simplement masquées).
